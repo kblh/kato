@@ -1,5 +1,5 @@
 // Service worker: shell aplikace + data.json (stale-while-revalidate). Gist API se nikdy neukládá.
-const CACHE = 'kato-v10';
+const CACHE = 'kato-v11';
 const SHELL = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
   'fonts/geist-mono-latin.woff2', 'fonts/geist-mono-latin-ext.woff2',

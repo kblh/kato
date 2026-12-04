@@ -51,7 +51,7 @@ export default async function listen({ params: [id] }) {
       h('div', { class: 'topbar' },
         h('a', { class: 'round', href: `#/lessons/${encodeURIComponent(lesson.id)}`, 'aria-label': 'Zpět' }, icon('back')),
         h('span', { class: 'prompt' }, '> ASCOLTO_'),
-        h('a', { class: 'round', href: '#/settings', 'aria-label': 'Hlas a rychlost řeči' }, icon('speaker'))),
+        h('a', { class: 'round only-m', href: '#/settings', 'aria-label': 'Hlas a rychlost řeči' }, icon('speaker'))),
       h('h1', null, lesson.title),
       h('div', { class: 'slider' }, h('span', null, 'pauza'), slider, out),
       h('div', { class: 'ctrls' }, playAll, stop),

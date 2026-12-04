@@ -10,7 +10,7 @@ const tabbar = document.getElementById('tabbar');
 
 const TABS = [
   { href: '#/', label: 'Domů', icon: 'home', match: (p) => p === '/' || p === '' },
-  { href: '#/lessons', label: 'Lekce', icon: 'book', match: (p) => p.startsWith('/lessons') },
+  { href: '#/lessons', label: 'Lekce', icon: 'book', match: (p) => p.startsWith('/lessons') || p.startsWith('/listen') },
   { href: '#/stats', label: 'Statistiky', icon: 'chart', match: (p) => p.startsWith('/stats') },
   { href: '#/settings', label: 'Nastavení', icon: 'gear', match: (p) => p.startsWith('/settings') },
 ];
@@ -29,9 +29,11 @@ onSync(paintSync);
 paintSync();
 
 function renderTabbar(route) {
-  tabbar.hidden = !!route.full;
-  document.body.classList.toggle('full', !!route.full);
-  if (route.full) return;
+  // zkoušení je celoobrazovkové všude; poslech jen na mobilu (na desktopu zůstává postranní navigace)
+  tabbar.hidden = !!route.full && !route.sidebar;
+  document.body.classList.toggle('full', !!route.full && !route.sidebar);
+  document.body.classList.toggle('full-m', !!route.sidebar);
+  if (route.full && !route.sidebar) return;
   const p = hashPath();
   clear(tabbar).append(
     h('div', { class: 'side-brand' }, h('img', { class: 'logo', src: 'icons/icon.svg', alt: '' }), h('b', null, 'kato')),

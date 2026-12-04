@@ -21,7 +21,7 @@ export default async function home() {
     : h('h1', null, 'Dnes máš', h('br'), 'hotovo.');
   const lessons = store.lessons.slice(0, 4);
 
-  const el = h('div', null,
+  const el = h('div', { class: 'home' },
     h('section', { class: 'panel' },
       topbar(),
       h('div', { class: 'hero' },
@@ -38,10 +38,11 @@ export default async function home() {
         h('a', { class: 'chip', href: '#/review' }, icon('play', 14), 'Zkoušet'),
         h('a', { class: 'chip', href: store.lessons[0] ? `#/listen/${encodeURIComponent(store.lessons[0].id)}` : '#/lessons' }, icon('headphones', 14), 'Poslech'),
         h('a', { class: 'chip', href: '#/stats' }, icon('chart', 14), 'Statistiky'))),
+    h('div', { class: 'home-side' },
     h('section', { class: 'section' },
       h('div', { class: 'section-head' }, h('h2', null, 'Lekce'), h('a', { href: '#/lessons' }, 'Všechny →')),
       lessons.length ? h('div', { class: 'grid' }, lessons.map((l, i) => lessonCard(l, i))) : h('p', { class: 'empty' }, 'Zatím žádné lekce. Přidej je skillem kato-add.')),
-    h('div', { class: 'cta' }, h('a', { class: 'btn', href: '#/review' }, 'Zkoušet všechny lekce')));
+    h('div', { class: 'cta' }, h('a', { class: 'btn', href: '#/review' }, 'Zkoušet všechny lekce'))));
 
   return { el };
 }

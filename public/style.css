@@ -18,6 +18,8 @@
   --track: #FFFFFF22;
   --field: #0B0B0B;
   --font: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --maxw: 480px;
+  --cols: 2;
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
 }
@@ -32,7 +34,7 @@ button { cursor: pointer; background: none; border: 0; }
 .ico { display: inline-flex; line-height: 0; }
 .muted { color: var(--muted); }
 
-.app { max-width: 480px; margin: 0 auto; min-height: 100dvh; background: var(--bg); position: relative; padding-bottom: calc(60px + var(--safe-b)); }
+.app { max-width: var(--maxw); margin: 0 auto; min-height: 100dvh; background: var(--bg); position: relative; padding-bottom: calc(60px + var(--safe-b)); }
 body.full .app { padding-bottom: 0; }
 @media (min-width: 520px) { body { background: #000; } .app { box-shadow: 0 0 0 1px var(--line); } }
 
@@ -66,7 +68,7 @@ body.full .app { padding-bottom: 0; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; }
 .section-head h2 { font-size: 15px; font-weight: 600; }
 .section-head a { font-size: 12px; color: var(--muted); padding: 8px 0; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 10px; }
 .lcard { background: var(--surface); color: var(--fg); border-radius: 18px; padding: 14px; min-height: 100px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
 .lcard.new { background: transparent; border: 1px solid var(--line); color: var(--fg); }
 .lcard .top { display: flex; justify-content: space-between; align-items: flex-start; }
@@ -85,7 +87,7 @@ body.full .app { padding-bottom: 0; }
 .btn:disabled { opacity: .4; cursor: default; }
 .cta { padding: 16px 20px 0; }
 
-.tabbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: min(480px, 100%); background: var(--surface); border-top: 1px solid var(--line); border-radius: 18px 18px 0 0; padding: 4px 8px calc(4px + var(--safe-b)); display: flex; gap: 2px; z-index: 20; }
+.tabbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: min(var(--maxw), 100%); background: var(--surface); border-top: 1px solid var(--line); border-radius: 18px 18px 0 0; padding: 4px 8px calc(4px + var(--safe-b)); display: flex; gap: 2px; z-index: 20; }
 .tab { flex: 1; min-height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: var(--muted-d); }
 .tab.on { background: var(--inv-bg); color: var(--inv-fg); }
 .tab.sync { flex: none; width: 44px; margin-left: 6px; border-left: 1px solid var(--line); border-radius: 0 22px 22px 0; }
@@ -155,7 +157,7 @@ body.full .app { padding-bottom: 0; }
 .litem.playing { background: var(--inv-bg); color: var(--inv-fg); } .litem.playing small { color: #555; } .litem.playing .iconbtn { background: var(--inv-fg); color: var(--inv-bg); border-color: var(--inv-fg); }
 
 /* ---------- Statistiky / Nastavení ---------- */
-.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stat-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 10px; }
 .stat { background: var(--surface); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
 .stat b { font-size: 26px; font-weight: 500; letter-spacing: -0.02em; }
 .stat small { font-size: 11px; color: var(--muted); }
@@ -182,4 +184,78 @@ body.full .app { padding-bottom: 0; }
 .dialog::backdrop { background: #000A; }
 .dialog a { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; border-radius: 22px; font-size: 14px; }
 .dialog a:active { background: var(--dark-el); }
+/* ---------- responzivita ---------- */
+@media (max-width: 359px) {
+  .section, .cta { padding-left: 14px; padding-right: 14px; }
+  .rates { gap: 6px; } .rate { font-size: 11px; }
+  .grid, .stat-grid { --cols: 1; }
+}
+@media (min-width: 640px) {
+  :root { --maxw: 720px; --cols: 3; }
+  .section { padding-left: 28px; padding-right: 28px; }
+  .cta { padding-left: 28px; padding-right: 28px; }
+  .panel, .listen-head { padding-left: 28px; padding-right: 28px; }
+  .listen-body { padding-left: 28px; padding-right: 28px; }
+  .review { padding-left: 32px; padding-right: 32px; }
+  .flash { min-height: 360px; }
+}
+@media (min-width: 900px) {
+  :root { --side: 232px; --cols: 3; }
+  body, body.full { background: var(--bg); }
+  .only-m, .tab.on::after { display: none !important; }
+
+  /* postranní navigace místo spodní lišty */
+  .tabbar { top: 0; left: 0; bottom: 0; transform: none; width: var(--side); flex-direction: column; gap: 4px; padding: 20px 12px calc(16px + var(--safe-b)); border-radius: 0; border-top: 0; border-right: 1px solid var(--line); background: var(--bg); }
+  .tabbar[hidden] { display: none; }
+  .side-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 20px; font-size: 16px; }
+  .side-brand .logo { width: 36px; height: 36px; border-radius: 18px; background: var(--inv-bg); color: var(--inv-fg); display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .tab { flex: none; justify-content: flex-start; gap: 12px; padding: 0 14px; min-height: 44px; border-radius: 22px; font-size: 13px; }
+  .tab:hover:not(.on) { background: var(--surface); color: var(--fg); }
+  .tab .lbl { display: inline; }
+  .tab.sync { width: auto; margin: auto 0 0; border-left: 0; border-top: 1px solid var(--line); border-radius: 0 0 22px 22px; padding-top: 6px; min-height: 52px; font-size: 11px; }
+  .tab.sync .lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* obsah */
+  body:not(.full) .app { max-width: none; margin: 0 0 0 var(--side); padding: 0 0 32px; box-shadow: none; }
+  #view { max-width: 1180px; margin: 0 auto; padding: 28px 32px 0; }
+  body.full .app { max-width: 880px; box-shadow: none; }
+  .panel { border-radius: 24px; padding: 28px 28px 28px; }
+  .section { padding: 24px 0 0; }
+  .cta { padding: 16px 0 0; }
+  .panel h1 { font-size: 36px; line-height: 42px; }
+  .hero { height: 230px; } .hero .sphere { width: 210px; height: 210px; } .hero .orbit { width: 330px; height: 76px; } .hero .dot { right: 76px; top: 138px; }
+  .grid, .stat-grid { gap: 14px; }
+  .lcard { min-height: 124px; }
+  .lcard, .row, .litem, .tab, .chip, .btn, .rate, .iconbtn, .round { transition: background .15s, border-color .15s, color .15s; }
+  .lcard:hover, .row:hover { background: #222; }
+  .lcard.new:hover { background: var(--surface); }
+  .btn:hover:not(:disabled) { opacity: .88; }
+  .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+  /* domů: úvodní panel vlevo, lekce vpravo */
+  .home { display: grid; grid-template-columns: minmax(340px, 5fr) 7fr; gap: 0 32px; align-items: start; }
+  .home .panel { position: sticky; top: 28px; }
+  .home-side .section:first-child { padding-top: 4px; }
+  .home-side .grid { --cols: 2; }
+
+  /* stránky s více sekcemi: dva sloupce */
+  .page { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; align-items: start; }
+  .page > .panel, .page > .wide { grid-column: 1 / -1; }
+  .page .stat-grid { --cols: 4; }
+
+  /* zkoušení a poslech */
+  .review { border-radius: 24px; min-height: 100dvh; padding: 32px 48px 32px; }
+  body.full .app { border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+  .flash { min-height: 300px; } .flash .q { font-size: 34px; line-height: 42px; }
+  .rate { min-height: 72px; position: relative; font-size: 13px; }
+  .rate kbd { position: absolute; top: 8px; right: 10px; font: 500 10px var(--font); color: var(--muted-d); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+  .rate.good kbd { color: #555; border-color: #0003; }
+  .listen-head { border-radius: 0 0 28px 28px; padding-left: 40px; padding-right: 40px; }
+  .listen-body { padding: 20px 40px 32px; }
+}
+@media (min-width: 1280px) { :root { --cols: 4; } .home-side .grid { --cols: 3; } }
+@media (max-width: 899px) { .side-brand, .tab .lbl, .rate kbd { display: none; } }
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { height: 130px; } .flash { min-height: 200px; padding: 16px; }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

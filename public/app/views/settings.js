@@ -42,7 +42,7 @@ export default async function settings() {
   const rateOut = h('output', null, `${s.rate.toFixed(1)}×`);
   const num = (id, key, min, max) => h('input', { type: 'number', id, min, max, value: s[key], onChange: (e) => saveSettings({ [key]: Math.max(min, Math.min(max, Number(e.target.value) || min)) }) });
 
-  const el = h('div', null,
+  const el = h('div', { class: 'page' },
     pageHead({ title: 'Nastavení', sub: 'uloženo jen v tomto zařízení' }),
     h('section', { class: 'section' },
       h('div', { class: 'section-head' }, h('h2', null, 'Synchronizace')),

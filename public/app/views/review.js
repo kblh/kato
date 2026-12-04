@@ -83,7 +83,7 @@ export default async function review({ params: [lessonId] }) {
       const iv = previewIntervals(sched, cur.rec, new Date());
       footer = h('div', { class: 'rates' }, RATINGS.map((r) =>
         h('button', { class: 'rate' + (r === 3 ? ' good' : ''), onClick: () => rate(r), 'aria-label': `${RATING_LABELS[r]} (${r}), příště za ${iv[r]}` },
-          h('span', null, RATING_LABELS[r]), h('small', null, iv[r]))));
+          h('span', null, RATING_LABELS[r]), h('small', null, iv[r]), h('kbd', null, String(r)))));
     }
     root.replaceChildren(
       header(),

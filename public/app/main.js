@@ -15,13 +15,15 @@ const TABS = [
   { href: '#/settings', label: 'Nastavení', icon: 'gear', match: (p) => p.startsWith('/settings') },
 ];
 
-const syncBtn = h('button', { class: 'tab sync', type: 'button', onClick: () => runSync() }, icon('sync', 20));
+const syncLbl = h('span', { class: 'lbl' }, 'Synchronizovat');
+const syncBtn = h('button', { class: 'tab sync', type: 'button', onClick: () => runSync() }, icon('sync', 20), syncLbl);
 function paintSync() {
   syncBtn.classList.toggle('busy', sync.status === 'syncing');
   syncBtn.classList.toggle('bad', ['auth', 'error', 'nogist'].includes(sync.status));
   const l = syncLabel().replace(/^[●○]\s*/, '');
   syncBtn.setAttribute('aria-label', `Synchronizovat (${l})`);
   syncBtn.title = `Synchronizovat – ${l}`;
+  syncLbl.textContent = l;
 }
 onSync(paintSync);
 paintSync();
@@ -32,7 +34,8 @@ function renderTabbar(route) {
   if (route.full) return;
   const p = hashPath();
   clear(tabbar).append(
-    ...TABS.map((t) => h('a', { href: t.href, class: 'tab' + (t.match(p) ? ' on' : ''), 'aria-label': t.label, title: t.label, 'aria-current': t.match(p) ? 'page' : null }, icon(t.icon, 20))),
+    h('div', { class: 'side-brand' }, h('div', { class: 'logo' }, 'k'), h('b', null, 'kato')),
+    ...TABS.map((t) => h('a', { href: t.href, class: 'tab' + (t.match(p) ? ' on' : ''), 'aria-label': t.label, title: t.label, 'aria-current': t.match(p) ? 'page' : null }, icon(t.icon, 20), h('span', { class: 'lbl' }, t.label))),
     syncBtn);
 }
 

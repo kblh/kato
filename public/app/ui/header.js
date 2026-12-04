@@ -12,11 +12,11 @@ export function topbar() {
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 
   return h('div', { class: 'topbar' },
-    h('button', { class: 'round', 'aria-label': 'Menu', onClick: () => dlg.showModal() }, icon('menu')),
-    h('a', { class: 'brand', href: '#/settings', 'aria-label': 'Stav synchronizace' },
+    h('button', { class: 'round only-m', 'aria-label': 'Menu', onClick: () => dlg.showModal() }, icon('menu')),
+    h('a', { class: 'brand only-m', href: '#/settings', 'aria-label': 'Stav synchronizace' },
       h('div', { class: 'logo' }, 'k'),
       h('div', { class: 't' }, h('b', null, 'kato'), status)),
-    h('a', { class: 'round', href: '#/settings', 'aria-label': 'Hlas a výslovnost' }, icon('speaker')),
+    h('a', { class: 'round only-m', href: '#/settings', 'aria-label': 'Hlas a výslovnost' }, icon('speaker')),
     dlg);
 }
 
@@ -26,7 +26,7 @@ export function pageHead({ title, sub, back = '#/', extra }) {
     h('div', { class: 'topbar' },
       h('a', { class: 'round', href: back, 'aria-label': 'Zpět' }, icon('back')),
       h('span', { class: 'prompt' }, '> kato_'),
-      h('a', { class: 'round', href: '#/settings', 'aria-label': 'Nastavení' }, icon('gear'))),
+      h('a', { class: 'round only-m', href: '#/settings', 'aria-label': 'Nastavení' }, icon('gear'))),
     h('div', null, h('h1', null, title), sub && h('p', { class: 'sub', style: { marginTop: '6px' } }, sub)),
     extra);
 }

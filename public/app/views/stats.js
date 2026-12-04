@@ -44,9 +44,9 @@ export default async function stats() {
   const total = days.reduce((s, d) => s + perDay.get(d), 0);
 
   return {
-    el: h('div', null,
+    el: h('div', { class: 'page' },
       pageHead({ title: 'Statistiky', sub: `${state.log.length} hodnocení celkem · série ${streak} d` }),
-      h('section', { class: 'section' },
+      h('section', { class: 'section wide' },
         h('div', { class: 'stat-grid' },
           h('div', { class: 'stat' }, h('b', null, tot ? `${Math.round((ok / tot) * 100)} %` : '–'), h('small', null, 'úspěšnost (30 dní)')),
           h('div', { class: 'stat' }, h('b', null, String(total)), h('small', null, 'opakování za 14 dní')),

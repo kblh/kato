@@ -17,8 +17,7 @@ export function pageHead({ title, sub, back = '#/', extra }) {
   return h('section', { class: 'panel' },
     h('div', { class: 'topbar' },
       h('a', { class: 'round', href: back, 'aria-label': 'Zpět' }, icon('back')),
-      h('span', { class: 'prompt' }, '> kato_'),
-      h('a', { class: 'round only-m', href: '#/settings', 'aria-label': 'Nastavení' }, icon('gear'))),
+      h('span', { class: 'prompt' }, '> kato_')),
     h('div', null, h('h1', null, title), sub && h('p', { class: 'sub', style: { marginTop: '6px' } }, sub)),
     extra);
 }

@@ -1,5 +1,5 @@
 import { h, icon, clear } from './ui/dom.js';
-import { startRouter, hashPath } from './router.js';
+import { startRouter, hashPath, refresh } from './router.js';
 import { loadStore } from './store.js';
 import { loadProgress } from './progress.js';
 import { runSync, onSync, sync, syncLabel } from './sync.js';
@@ -16,7 +16,7 @@ const TABS = [
 ];
 
 const syncLbl = h('span', { class: 'lbl' }, 'Synchronizovat');
-const syncBtn = h('button', { class: 'tab sync', type: 'button', onClick: () => runSync() }, icon('sync', 20), syncLbl);
+const syncBtn = h('button', { class: 'tab sync', type: 'button', onClick: async () => { await runSync(); refresh(); } }, icon('sync', 20), syncLbl);
 function paintSync() {
   syncBtn.classList.toggle('busy', sync.status === 'syncing');
   syncBtn.classList.toggle('bad', ['auth', 'error', 'nogist'].includes(sync.status));

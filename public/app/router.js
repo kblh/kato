@@ -15,8 +15,12 @@ let token = 0;
 export const hashPath = () => decodeURIComponent((location.hash || '#/').slice(1)) || '/';
 export const go = (path) => { location.hash = '#' + path; };
 
+let rerender = () => {};
+/** Znovu vykreslí aktuální stránku (bez skoku na začátek). */
+export const refresh = () => rerender(true);
+
 export function startRouter(root, onChange) {
-  async function render() {
+  async function render(keepScroll) {
     const t = ++token;
     const path = hashPath();
     let route = null, params = [];
@@ -32,8 +36,9 @@ export function startRouter(root, onChange) {
     current = view;
     root.textContent = '';
     root.append(view.el);
-    window.scrollTo(0, 0);
+    if (keepScroll !== true) window.scrollTo(0, 0);
   }
-  window.addEventListener('hashchange', render);
+  rerender = render;
+  window.addEventListener('hashchange', () => render());
   return render();
 }

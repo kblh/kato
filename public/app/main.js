@@ -34,7 +34,7 @@ function renderTabbar(route) {
   if (route.full) return;
   const p = hashPath();
   clear(tabbar).append(
-    h('div', { class: 'side-brand' }, h('div', { class: 'logo' }, 'k'), h('b', null, 'kato')),
+    h('div', { class: 'side-brand' }, h('img', { class: 'logo', src: 'icons/icon.svg', alt: '' }), h('b', null, 'kato')),
     ...TABS.map((t) => h('a', { href: t.href, class: 'tab' + (t.match(p) ? ' on' : ''), 'aria-label': t.label, title: t.label, 'aria-current': t.match(p) ? 'page' : null }, icon(t.icon, 20), h('span', { class: 'lbl' }, t.label))),
     syncBtn);
 }

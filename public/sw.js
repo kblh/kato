@@ -1,9 +1,9 @@
 // Service worker: shell aplikace + data.json (stale-while-revalidate). Gist API se nikdy neukládá.
-const CACHE = 'kato-v5';
+const CACHE = 'kato-v6';
 const SHELL = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
   'fonts/geist-mono-latin.woff2', 'fonts/geist-mono-latin-ext.woff2',
-  'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
+  'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'vendor/ts-fsrs.mjs',
   'app/main.js', 'app/router.js', 'app/store.js', 'app/srs.js', 'app/progress.js', 'app/merge.js',
   'app/gist.js', 'app/sync.js', 'app/tts.js', 'app/settings.js', 'app/overview.js',

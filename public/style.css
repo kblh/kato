@@ -47,7 +47,7 @@ body.full .app { padding-bottom: 0; }
 .round { width: 44px; height: 44px; border-radius: 22px; background: var(--bg); border: 1px solid var(--line); color: #fff; display: inline-flex; align-items: center; justify-content: center; flex: none; }
 .round:active, .chip:active, .btn:active, .rate:active { transform: scale(0.97); }
 .brand { display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 26px; padding: 5px 16px 5px 5px; color: #fff; min-width: 0; }
-.brand .logo { width: 36px; height: 36px; border-radius: 18px; background: #fff; color: var(--dark); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px; flex: none; }
+.brand .logo { width: 36px; height: 36px; border-radius: 10px; flex: none; display: block; }
 .brand .t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .brand .t b { font-size: 14px; font-weight: 500; }
 .brand .t small { font-size: 11px; color: var(--muted-d); white-space: nowrap; }
@@ -208,7 +208,7 @@ body.full .app { padding-bottom: 0; }
   .tabbar { top: 0; left: 0; bottom: 0; transform: none; width: var(--side); flex-direction: column; gap: 4px; padding: 20px 12px calc(16px + var(--safe-b)); border-radius: 0; border-top: 0; border-right: 1px solid var(--line); background: var(--bg); }
   .tabbar[hidden] { display: none; }
   .side-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 20px; font-size: 16px; }
-  .side-brand .logo { width: 36px; height: 36px; border-radius: 18px; background: var(--inv-bg); color: var(--inv-fg); display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .side-brand .logo { width: 36px; height: 36px; border-radius: 10px; display: block; }
   .tab { flex: none; justify-content: flex-start; gap: 12px; padding: 0 14px; min-height: 44px; border-radius: 22px; font-size: 13px; }
   .tab:hover:not(.on) { background: var(--surface); color: var(--fg); }
   .tab .lbl { display: inline; }

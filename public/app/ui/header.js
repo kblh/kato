@@ -14,7 +14,7 @@ export function topbar() {
   return h('div', { class: 'topbar' },
     h('button', { class: 'round only-m', 'aria-label': 'Menu', onClick: () => dlg.showModal() }, icon('menu')),
     h('a', { class: 'brand only-m', href: '#/settings', 'aria-label': 'Stav synchronizace' },
-      h('div', { class: 'logo' }, 'k'),
+      h('img', { class: 'logo', src: 'icons/icon.svg', alt: '' }),
       h('div', { class: 't' }, h('b', null, 'kato'), status)),
     h('a', { class: 'round only-m', href: '#/settings', 'aria-label': 'Hlas a výslovnost' }, icon('speaker')),
     dlg);

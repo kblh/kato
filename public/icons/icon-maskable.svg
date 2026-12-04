@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="kato">
+  <rect width="512" height="512" fill="#0B0B0B"/>
+  <g fill="#ECEBE6" stroke-linejoin="round" transform="translate(256 256) scale(.78) translate(-246 -253)">
+    <!-- rukojeť -->
+    <path d="M310 164 H366 Q388 164 386 188 L376 296 Q374 318 352 318 H296" fill="none" stroke="#ECEBE6" stroke-width="30" stroke-linecap="round"/>
+    <!-- knoflík a víčko -->
+    <rect x="210" y="88" width="52" height="26" rx="10"/>
+    <rect x="146" y="120" width="180" height="16" rx="6"/>
+    <!-- horní nádobka s výlevkou -->
+    <path d="M154 142 H318 L282 254 H190 Z"/>
+    <path d="M160 144 L106 132 L176 204 Z"/>
+    <!-- pas -->
+    <rect x="180" y="262" width="112" height="22" rx="5"/>
+    <!-- spodní nádobka -->
+    <path d="M190 292 H282 L336 418 H136 Z"/>
+    <!-- hrany osmiúhelníku -->
+    <g stroke="#0B0B0B" stroke-width="7" stroke-linecap="round">
+      <path d="M206 150 L218 244 M266 150 L254 244"/>
+      <path d="M214 300 L196 408 M258 300 L276 408"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+{
+  "name": "kato",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "kato – opakování italských slovíček (spaced repetition, FSRS)",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "add-ids": "node scripts/add-ids.js",
+    "add": "node scripts/kato-add.js",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "serve": "node scripts/serve.js"
+  },
+  "dependencies": {
+    "yaml": "^2.6.0"
+  },
+  "license": "MIT"
+}

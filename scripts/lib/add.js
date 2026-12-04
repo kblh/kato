@@ -41,7 +41,7 @@ export function loadLessons(dir) {
     const text = readFileSync(join(dir, f), 'utf8');
     const { lesson } = parseLesson(text, f);
     const meta = splitFrontmatter(text).meta ?? {};
-    return { file: f, id: meta.id ?? f.replace(/\.md$/, ''), title: meta.title ?? '', order: Number(meta.order ?? 0), text, items: lesson?.items ?? [] };
+    return { file: f, id: String(meta.id ?? f.replace(/\.md$/, '')), title: String(meta.title ?? ''), order: Number(meta.order ?? 0), text, items: lesson?.items ?? [] };
   });
 }
 
@@ -89,7 +89,7 @@ export function addBlock(dir, blockText, { lessonTitle, tags = [], dryRun = fals
     const order = lessons.reduce((m, l) => Math.max(m, l.order), 0) + 1;
     const tagStr = tags.length ? `[${tags.join(', ')}]` : '[]';
     mkdirSync(dir, { recursive: true });
-    writeFileSync(file, `---\nid: ${id}\ntitle: ${title}\norder: ${order}\ntags: ${tagStr}\n---\n## Položky\n\n${lines}\n`);
+    writeFileSync(file, `---\nid: ${yq(id)}\ntitle: ${yq(title)}\norder: ${order}\ntags: ${tagStr}\n---\n## Položky\n\n${lines}\n`);
     result.file = file;
     result.order = order;
   }
@@ -109,4 +109,9 @@ export function appendToItems(text, lines) {
   const out = [...arr.slice(0, last + 1), ...lines.split('\n')];
   if (end < arr.length) out.push('', ...arr.slice(end)); else out.push(...(tail.length ? [''] : []));
   return out.join('\n').replace(/\n*$/, '\n');
+}
+
+/** Uvozovky okolo hodnot, které by YAML četlo jako číslo/bool/null (např. „001“). */
+function yq(v) {
+  return /^[\d.+-]|^(true|false|null|yes|no|on|off|~)$/i.test(v) ? JSON.stringify(v) : v;
 }

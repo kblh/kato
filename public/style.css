@@ -24,7 +24,7 @@ button { cursor: pointer; background: none; border: 0; }
 .ico { display: inline-flex; line-height: 0; }
 .muted { color: var(--muted-l); }
 
-.app { max-width: 480px; margin: 0 auto; min-height: 100dvh; background: var(--light); position: relative; padding-bottom: calc(76px + var(--safe-b)); }
+.app { max-width: 480px; margin: 0 auto; min-height: 100dvh; background: var(--light); position: relative; padding-bottom: calc(60px + var(--safe-b)); }
 body.full .app { padding-bottom: 0; background: var(--dark); }
 @media (min-width: 520px) { body { background: #D9D8D2; } body.full { background: #000; } .app { box-shadow: 0 0 0 1px #0001, 0 20px 60px #0002; } }
 
@@ -78,9 +78,13 @@ body.full .app { padding-bottom: 0; background: var(--dark); }
 .btn:disabled { opacity: .4; cursor: default; }
 .cta { padding: 16px 20px 0; }
 
-.tabbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(10px + var(--safe-b)); width: min(440px, calc(100% - 24px)); background: var(--dark); border-radius: 32px; padding: 6px; display: flex; gap: 2px; z-index: 20; box-shadow: 0 8px 24px #0004; }
-.tab { flex: 1; min-height: 52px; border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10px; color: var(--muted-d); }
-.tab.on { background: #fff; color: var(--dark); font-weight: 600; }
+.tabbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: min(480px, 100%); background: var(--dark); border-radius: 18px 18px 0 0; padding: 4px 8px calc(4px + var(--safe-b)); display: flex; gap: 2px; z-index: 20; }
+.tab { flex: 1; min-height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: var(--muted-d); }
+.tab.on { background: #fff; color: var(--dark); }
+.tab.sync { flex: none; width: 44px; margin-left: 6px; border-left: 1px solid var(--dark-line); border-radius: 0 22px 22px 0; }
+.tab.sync.bad { color: #FF8A80; }
+.tab.sync.busy .ico { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- seznamy ---------- */
 .list { display: flex; flex-direction: column; gap: 8px; }

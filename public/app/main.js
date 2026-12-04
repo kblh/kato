@@ -2,7 +2,7 @@ import { h, icon, clear } from './ui/dom.js';
 import { startRouter, hashPath } from './router.js';
 import { loadStore } from './store.js';
 import { loadProgress } from './progress.js';
-import { runSync } from './sync.js';
+import { runSync, onSync, sync, syncLabel } from './sync.js';
 import { getSettings } from './settings.js';
 
 const view = document.getElementById('view');
@@ -15,12 +15,25 @@ const TABS = [
   { href: '#/settings', label: 'Nastavení', icon: 'gear', match: (p) => p.startsWith('/settings') },
 ];
 
+const syncBtn = h('button', { class: 'tab sync', type: 'button', onClick: () => runSync() }, icon('sync', 20));
+function paintSync() {
+  syncBtn.classList.toggle('busy', sync.status === 'syncing');
+  syncBtn.classList.toggle('bad', ['auth', 'error', 'nogist'].includes(sync.status));
+  const l = syncLabel().replace(/^[●○]\s*/, '');
+  syncBtn.setAttribute('aria-label', `Synchronizovat (${l})`);
+  syncBtn.title = `Synchronizovat – ${l}`;
+}
+onSync(paintSync);
+paintSync();
+
 function renderTabbar(route) {
   tabbar.hidden = !!route.full;
   document.body.classList.toggle('full', !!route.full);
   if (route.full) return;
   const p = hashPath();
-  clear(tabbar).append(...TABS.map((t) => h('a', { href: t.href, class: 'tab' + (t.match(p) ? ' on' : ''), 'aria-current': t.match(p) ? 'page' : null }, icon(t.icon, 20), h('span', null, t.label))));
+  clear(tabbar).append(
+    ...TABS.map((t) => h('a', { href: t.href, class: 'tab' + (t.match(p) ? ' on' : ''), 'aria-label': t.label, title: t.label, 'aria-current': t.match(p) ? 'page' : null }, icon(t.icon, 20))),
+    syncBtn);
 }
 
 async function boot() {

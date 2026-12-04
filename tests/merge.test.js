@@ -52,3 +52,19 @@ test('replay: stejný stav po změně pořadí zařízení (dvě zařízení)', 
   const cards = replayLog(m.log, s);
   assert.deepEqual(Object.keys(cards).sort(), ['k:cs-it', 'k:it-cs']);
 });
+
+test('merge: reset položky se nevrátí z druhého zařízení, novější hodnocení po resetu ano', () => {
+  const old = { card: 'x:cs-it', rating: 3, at: '2026-12-04T08:00:00Z' };
+  const fresh = { card: 'x:cs-it', rating: 3, at: '2026-12-06T08:00:00Z' };
+  const other = { card: 'y:cs-it', rating: 3, at: '2026-12-04T08:00:00Z' };
+  const rec = (last) => ({ due: '2026-12-09T00:00:00Z', stability: 1, difficulty: 5, state: 2, reps: 1, lapses: 0, last_review: last });
+  const reset = { cards: {}, log: [], resets: { x: '2026-12-05T00:00:00Z' } }; // zařízení A resetovalo
+  const stale = { cards: { 'x:cs-it': rec(old.at), 'y:cs-it': rec(other.at) }, log: [old, other] }; // zařízení B ještě ne
+  const m = mergeProgress(reset, stale);
+  assert.deepEqual(m.log, [other]);
+  assert.deepEqual(Object.keys(m.cards), ['y:cs-it']);
+  const later = mergeProgress(m, { cards: { 'x:cs-it': rec(fresh.at) }, log: [fresh] });
+  assert.equal(later.log.length, 2);
+  assert.ok(later.cards['x:cs-it']);
+  assert.ok(!sameProgress(m, { ...m, resets: {} }));
+});

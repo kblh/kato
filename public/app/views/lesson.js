@@ -2,7 +2,8 @@ import { h, icon, plural } from '../ui/dom.js';
 import { pageHead } from '../ui/header.js';
 import { store } from '../store.js';
 import { lessonSummary } from '../overview.js';
-import { state } from '../progress.js';
+import { state, resetItems } from '../progress.js';
+import { runSync } from '../sync.js';
 import { say, cancel } from '../tts.js';
 
 export default async function lesson({ params: [id] }) {
@@ -31,6 +32,13 @@ export default async function lesson({ params: [id] }) {
           h('div', { class: 'txt' }, h('b', null, it.it), h('small', null, it.cs), it.note && h('em', null, it.note)),
           h('button', { class: 'iconbtn', 'aria-label': `Přehrát: ${it.it}`, onClick: () => say(it.it) }, icon('speaker', 16)),
           status(it) && h('span', { class: 'muted', style: { fontSize: '10px' } }, status(it)))))),
+    h('section', { class: 'section' },
+      h('button', { class: 'btn ghost', disabled: !s.started, onClick: async () => {
+        if (!window.confirm(`Resetovat statistiky lekce „${l.title}“? Smaže se průběh a historie hodnocení všech karet této lekce (na všech zařízeních po synchronizaci). Nelze vrátit.`)) return;
+        await resetItems(l.items.map((i) => i.id));
+        runSync();
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      } }, 'Resetovat statistiky lekce')),
     l.notesHtml && h('section', { class: 'section' },
       h('div', { class: 'section-head' }, h('h2', null, 'Poznámky')),
       h('div', { class: 'prose', html: l.notesHtml })));

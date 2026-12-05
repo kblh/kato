@@ -102,6 +102,7 @@ body.full .app { padding-bottom: 0; }
 .row .txt b { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
 .row .txt small { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
 .row .txt em { font-style: normal; font-size: 11px; color: var(--muted); }
+.row .txt small.from { font-size: 11px; opacity: .8; text-transform: uppercase; letter-spacing: .04em; }
 .row .pile { flex: none; font-size: 10px; line-height: 1; padding: 5px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); letter-spacing: .02em; }
 .row .pile-due { background: var(--inv-bg); color: var(--inv-fg); border-color: var(--inv-bg); font-weight: 600; }
 .row .pile-learning { border-color: var(--fg); color: var(--fg); }

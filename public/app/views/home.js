@@ -30,19 +30,19 @@ export default async function home() {
         h('div', { class: 'sphere', 'aria-hidden': 'true' }),
         h('div', { class: 'orbit', 'aria-hidden': 'true' }),
         h('div', { class: 'dot', 'aria-hidden': 'true' })),
-      h('div', { style: { display: 'flex', flexDirection: 'column', gap: '8px' } },
+      h('a', { class: 'banner-link', href: '#/revision', 'aria-label': 'Zobrazit karty k revizi', style: { display: 'flex', flexDirection: 'column', gap: '8px', color: 'inherit', textDecoration: 'none' } },
         h('span', { class: 'prompt' }, `> ${greeting()}_`),
         title,
         h('span', { class: 'sub' }, `${due} k opakování · ${fresh} ${plural(fresh, 'nová', 'nové', 'nových')}`)),
       h('div', { class: 'chips' },
         h('a', { class: 'chip', href: '#/review' }, icon('play', 14), 'Zkoušet'),
+        h('a', { class: 'chip', href: '#/revision' }, icon('book', 14), 'Revize'),
         h('a', { class: 'chip', href: store.lessons[0] ? `#/listen/${encodeURIComponent(store.lessons[0].id)}` : '#/lessons' }, icon('headphones', 14), 'Poslech'),
         h('a', { class: 'chip', href: '#/stats' }, icon('chart', 14), 'Statistiky'))),
     h('div', { class: 'home-side' },
     h('section', { class: 'section' },
       h('div', { class: 'section-head' }, h('h2', null, 'Lekce'), h('a', { href: '#/lessons' }, 'Všechny →')),
-      lessons.length ? h('div', { class: 'grid' }, lessons.map((l, i) => lessonCard(l, i))) : h('p', { class: 'empty' }, 'Zatím žádné lekce. Přidej je skillem kato-add.')),
-    h('div', { class: 'cta' }, h('a', { class: 'btn', href: '#/review' }, 'Zkoušet všechny lekce'))));
+      lessons.length ? h('div', { class: 'grid' }, lessons.map((l, i) => lessonCard(l, i))) : h('p', { class: 'empty' }, 'Zatím žádné lekce. Přidej je skillem kato-add.'))));
 
   return { el };
 }

@@ -3,6 +3,7 @@ const routes = [
   { re: /^\/?$/, name: 'home', load: () => import('./views/home.js') },
   { re: /^\/lessons\/?$/, name: 'lessons', load: () => import('./views/lessons.js') },
   { re: /^\/lessons\/([^/]+)\/?$/, name: 'lesson', load: () => import('./views/lesson.js') },
+  { re: /^\/revision\/?$/, name: 'revision', load: () => import('./views/revision.js') },
   { re: /^\/review(?:\/([^/]+))?(?:\/(early))?\/?$/, name: 'review', load: () => import('./views/review.js'), full: true },
   { re: /^\/listen\/([^/]+)\/?$/, name: 'listen', load: () => import('./views/listen.js'), full: true, sidebar: true },
   { re: /^\/stats\/?$/, name: 'stats', load: () => import('./views/stats.js') },

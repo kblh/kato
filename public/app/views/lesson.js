@@ -55,11 +55,11 @@ export default async function lesson({ params: [id] }) {
     }),
     h('section', { class: 'section' },
       h('div', { class: 'section-head' }, h('h2', null, 'Položky')),
-      h('div', { class: 'list' }, rows.map((r) => { const { it, key } = r; return
+      h('div', { class: 'list' }, rows.map((r) => { const { it, key } = r; return (
         h('div', { class: `row pile-${key}` },
           h('div', { class: 'txt' }, h('b', null, it.it), h('small', null, it.cs), it.note && h('em', null, it.note)),
           h('span', { class: `pile pile-${key}`, title: PILES[key].label }, pileLabel(r)),
-          h('button', { class: 'iconbtn', 'aria-label': `Přehrát: ${it.it}`, onClick: () => say(it.it) }, icon('speaker', 16))); }))),
+          h('button', { class: 'iconbtn', 'aria-label': `Přehrát: ${it.it}`, onClick: () => say(it.it) }, icon('speaker', 16)))); }))),
     h('section', { class: 'section' },
       h('button', { class: 'btn ghost', disabled: !s.started, onClick: async () => {
         if (!window.confirm(`Resetovat statistiky lekce „${l.title}“? Smaže se průběh a historie hodnocení všech karet této lekce (na všech zařízeních po synchronizaci). Nelze vrátit.`)) return;

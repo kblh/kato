@@ -5,7 +5,7 @@ import { runSync, sync, onSync, relTime } from '../sync.js';
 import { createGist, findGist, GistError } from '../gist.js';
 import { snapshot, replaceProgress } from '../progress.js';
 import { replayLog, makeScheduler } from '../srs.js';
-import { italianVoices, onVoicesChanged, say, supported } from '../tts.js';
+import { rankedItalianVoices, onVoicesChanged, say, supported } from '../tts.js';
 
 export default async function settings() {
   const s = getSettings();
@@ -33,8 +33,8 @@ export default async function settings() {
 
   const voiceSel = h('select', { id: 'voice', onChange: (e) => saveSettings({ voiceURI: e.target.value }) });
   const fillVoices = () => {
-    const vs = italianVoices();
-    voiceSel.replaceChildren(h('option', { value: '' }, vs.length ? 'automaticky (it-IT)' : 'italský hlas nenalezen'), ...vs.map((v) => h('option', { value: v.voiceURI, selected: v.voiceURI === getSettings().voiceURI }, `${v.name} (${v.lang})`)));
+    const vs = rankedItalianVoices();
+    voiceSel.replaceChildren(h('option', { value: '' }, vs.length ? `automaticky: ${vs[0].name}` : 'italský hlas nenalezen'), ...vs.map((v) => h('option', { value: v.voiceURI, selected: v.voiceURI === getSettings().voiceURI }, `${v.name} (${v.lang})`)));
   };
   fillVoices();
   const offV = onVoicesChanged(fillVoices);

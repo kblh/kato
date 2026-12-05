@@ -8,13 +8,28 @@ export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export function voices() { return synth ? synth.getVoices() : []; }
 export function italianVoices() { return voices().filter((v) => v.lang.toLowerCase().replace('_', '-').startsWith('it')); }
 
-/** Přednostně vybraný hlas, jinak it-IT, jinak jakýkoli it*. */
+const normLang = (v) => v.lang.toLowerCase().replace('_', '-');
+
+/** Kvalita hlasu odhadem z názvu: prémiové/vylepšené/neurální > ostatní. */
+export function voiceScore(v) {
+  const n = v.name.toLowerCase();
+  let s = 0;
+  if (/premium|prémiov/.test(n)) s += 100;
+  else if (/enhanced|vylepšen|neural|natural|siri/.test(n)) s += 80;
+  else if (/google|online/.test(n)) s += 40;
+  if (/compact|kompakt|espeak/.test(n)) s -= 30;
+  if (normLang(v) === 'it-it') s += 10;
+  if (v.localService) s += 1;
+  return s;
+}
+
+/** Italské hlasy seřazené od nejkvalitnějšího. */
+export function rankedItalianVoices() { return italianVoices().sort((a, b) => voiceScore(b) - voiceScore(a)); }
+
+/** Ručně vybraný hlas, jinak nejkvalitnější italský (prémiový přednostně). */
 export function italianVoice() {
-  const all = voices();
   const want = getSettings().voiceURI;
-  return (want && all.find((v) => v.voiceURI === want))
-    || all.find((v) => v.lang.replace('_', '-').toLowerCase() === 'it-it')
-    || all.find((v) => v.lang.toLowerCase().startsWith('it'));
+  return (want && voices().find((v) => v.voiceURI === want)) || rankedItalianVoices()[0];
 }
 
 /** Hlasy se načítají asynchronně (voiceschanged). */

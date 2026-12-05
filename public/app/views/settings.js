@@ -4,6 +4,7 @@ import { getSettings, saveSettings } from '../settings.js';
 import { runSync, sync, onSync, relTime } from '../sync.js';
 import { createGist, findGist, GistError } from '../gist.js';
 import { snapshot, replaceProgress } from '../progress.js';
+import { mergeProgress, parseProgress } from '../merge.js';
 import { replayLog, makeScheduler } from '../srs.js';
 import { rankedItalianVoices, onVoicesChanged, say, supported } from '../tts.js';
 
@@ -39,6 +40,29 @@ export default async function settings() {
   fillVoices();
   const offV = onVoicesChanged(fillVoices);
 
+  const bmsg = h('p', { class: 'muted', role: 'status', style: { fontSize: '12px' } });
+  const bflash = (t) => { bmsg.textContent = t; };
+  const fileIn = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onChange: async (e) => {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    try {
+      const inc = parseProgress(await f.text());
+      const local = snapshot();
+      const merged = mergeProgress(local, inc);
+      await replaceProgress(merged);
+      bflash(`Importováno: ${inc.log.length} hodnocení, ${Object.keys(inc.cards).length} karet (nyní celkem ${merged.log.length} hodnocení). Sloučeno s lokálním průběhem.`);
+    } catch (err) { bflash(`Import selhal: ${err.message}`); }
+  } });
+  const exportBackup = () => {
+    const p = snapshot();
+    const day = new Date().toISOString().slice(0, 10);
+    const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(p, null, 2)], { type: 'application/json' })), download: `kato-progress-${day}.json` });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    bflash(`Exportováno: ${p.log.length} hodnocení, ${Object.keys(p.cards).length} karet.`);
+  };
+
   const rateOut = h('output', null, `${s.rate.toFixed(1)}×`);
   const num = (id, key, min, max) => h('input', { type: 'number', id, min, max, value: s[key], onChange: (e) => saveSettings({ [key]: Math.max(min, Math.min(max, Number(e.target.value) || min)) }) });
 
@@ -69,6 +93,15 @@ export default async function settings() {
             gist.value = id; saveSettings({ gistId: id }); flash(`Založen gist ${id}.`);
           }) }, 'Založit gist')),
         statusLine, msg)),
+    h('section', { class: 'section' },
+      h('div', { class: 'section-head' }, h('h2', null, 'Záloha průběhu')),
+      h('div', { class: 'form' },
+        h('small', null, 'Stejná data, jaká se synchronizují přes Gist (stav karet a log hodnocení). Hodí se jako záloha, když token vyprší. Import se sloučí s lokálním průběhem, nic se nemaže.'),
+        h('div', { class: 'row-btns' },
+          h('button', { class: 'btn small', onClick: exportBackup }, 'Exportovat'),
+          h('button', { class: 'btn small ghost', onClick: () => fileIn.click() }, 'Importovat'),
+          fileIn),
+        bmsg)),
     h('section', { class: 'section' },
       h('div', { class: 'section-head' }, h('h2', null, 'Zkoušení')),
       h('div', { class: 'form' },

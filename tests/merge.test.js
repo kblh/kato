@@ -68,3 +68,13 @@ test('merge: reset položky se nevrátí z druhého zařízení, novější hodn
   assert.ok(later.cards['x:cs-it']);
   assert.ok(!sameProgress(m, { ...m, resets: {} }));
 });
+
+import { parseProgress } from '../public/app/merge.js';
+test('parseProgress: platná záloha a odmítnutí cizích souborů', () => {
+  const ok = parseProgress(JSON.stringify({ version: 1, cards: { 'a:b:0': { last_review: '2026-01-01T00:00:00Z' } }, log: [{ card: 'a:b:0', at: '2026-01-01T00:00:00Z' }] }));
+  assert.deepEqual(ok.resets, {});
+  assert.throws(() => parseProgress('nejson'), /JSON/);
+  assert.throws(() => parseProgress('{"a":1}'), /nevypadá/);
+  assert.throws(() => parseProgress('{"version":2,"cards":{},"log":[]}'), /verze/);
+  assert.throws(() => parseProgress('{"cards":{},"log":[{"card":"x"}]}'), /log/);
+});

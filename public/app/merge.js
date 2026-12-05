@@ -51,3 +51,17 @@ export function sameProgress(a, b) {
   }
   return true;
 }
+
+/** Ověří a vyčistí průběh načtený ze souboru (záloha). Vrací průběh, nebo vyhodí Error s českou zprávou. */
+export function parseProgress(text) {
+  let p;
+  try { p = JSON.parse(text); } catch { throw new Error('Soubor není platný JSON.'); }
+  if (!p || typeof p !== 'object' || Array.isArray(p) || typeof p.cards !== 'object' || p.cards === null || Array.isArray(p.cards) || !Array.isArray(p.log)) {
+    throw new Error('Soubor nevypadá jako záloha průběhu kato.');
+  }
+  if (p.version != null && p.version !== 1) throw new Error(`Nepodporovaná verze zálohy (${p.version}).`);
+  for (const [id, c] of Object.entries(p.cards)) if (!c || typeof c !== 'object' || !id.includes(':')) throw new Error(`Poškozená karta „${id}“.`);
+  for (const e of p.log) if (!e || typeof e.card !== 'string' || typeof e.at !== 'string' || !Date.parse(e.at)) throw new Error('Poškozený záznam v logu.');
+  const resets = p.resets && typeof p.resets === 'object' && !Array.isArray(p.resets) ? p.resets : {};
+  return { version: 1, cards: p.cards, log: p.log, resets };
+}

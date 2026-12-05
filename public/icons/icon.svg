@@ -1,22 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="kato">
   <rect width="512" height="512" rx="112" fill="#0B0B0B"/>
   <g fill="#ECEBE6" stroke-linejoin="round">
-    <!-- rukojeť -->
-    <path d="M310 164 H366 Q388 164 386 188 L376 296 Q374 318 352 318 H296" fill="none" stroke="#ECEBE6" stroke-width="30" stroke-linecap="round"/>
-    <!-- knoflík a víčko -->
-    <rect x="210" y="88" width="52" height="26" rx="10"/>
-    <rect x="146" y="120" width="180" height="16" rx="6"/>
-    <!-- horní nádobka s výlevkou -->
-    <path d="M154 142 H318 L282 254 H190 Z"/>
-    <path d="M160 144 L106 132 L176 204 Z"/>
-    <!-- pas -->
-    <rect x="180" y="262" width="112" height="22" rx="5"/>
-    <!-- spodní nádobka -->
-    <path d="M190 292 H282 L336 418 H136 Z"/>
-    <!-- hrany osmiúhelníku -->
-    <g stroke="#0B0B0B" stroke-width="7" stroke-linecap="round">
-      <path d="M206 150 L218 244 M266 150 L254 244"/>
-      <path d="M214 300 L196 408 M258 300 L276 408"/>
-    </g>
+    <!-- ucho -->
+    <path d="M140 222 Q64 214 72 288 Q78 344 154 334" fill="none" stroke="#ECEBE6" stroke-width="26" stroke-linecap="round"/>
+    <!-- vyleva -->
+    <path d="M366 238 Q432 232 440 160 L462 164 Q462 268 372 312 Z"/>
+    <!-- telo -->
+    <ellipse cx="256" cy="272" rx="126" ry="100"/>
+    <rect x="186" y="360" width="140" height="18" rx="8"/>
+    <!-- vicko a knoflik -->
+    <path d="M186 176 Q190 140 256 140 Q322 140 326 176 Z"/>
+    <circle cx="256" cy="124" r="17"/>
+    <!-- dekor -->
+    <path d="M160 262 Q256 306 352 262" fill="none" stroke="#0B0B0B" stroke-width="9" stroke-linecap="round"/>
+    <path d="M178 180 H334" stroke="#0B0B0B" stroke-width="7" stroke-linecap="round"/>
   </g>
 </svg>

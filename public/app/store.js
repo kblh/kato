@@ -12,7 +12,7 @@ export async function loadStore() {
     store.lessonById.set(l.id, l);
     l.items.forEach((it, ii) => {
       store.items.set(it.id, { ...it, lessonId: l.id });
-      for (const dir of ['cs-it', 'it-cs']) {
+      for (const dir of ['it-cs', 'cs-it']) { // nejdřív it→cs, potom cs→it
         const c = { id: `${it.id}:${dir}`, itemId: it.id, dir, lessonId: l.id, lessonOrder: li, itemIndex: ii };
         store.cards.push(c);
         store.cardById.set(c.id, c);

@@ -18,7 +18,7 @@ export function lessonSummary(lesson, now = new Date()) {
   const eod = endOfDay(now).getTime();
   let fresh = 0, learned = 0, learning = 0, due = 0;
   for (const it of lesson.items) {
-    for (const dir of ['cs-it', 'it-cs']) {
+    for (const dir of ['it-cs', 'cs-it']) {
       const rec = state.cards.get(`${it.id}:${dir}`);
       if (!rec || rec.state === State.New) { fresh += 1; continue; }
       if (rec.state === State.Review) learned += 1; else learning += 1;

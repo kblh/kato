@@ -2,24 +2,32 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildQueue, Session, makeScheduler, applyRating, previewIntervals, formatInterval, Rating, State } from '../public/app/srs.js';
 
-const mk = (lessonId, ids) => ids.flatMap((id, i) => ['cs-it', 'it-cs'].map((dir) => ({ id: `${id}:${dir}`, itemId: id, dir, lessonId, itemIndex: i })));
+const mk = (lessonId, ids) => ids.flatMap((id, i) => ['it-cs', 'cs-it'].map((dir) => ({ id: `${id}:${dir}`, itemId: id, dir, lessonId, itemIndex: i })));
 const NOW = new Date('2026-12-04T12:00:00');
 const base = { settings: { newPerDay: 20, reviewsPerDay: 200 }, now: NOW };
 
 test('fronta: nové karty v pořadí, jedna strana položky denně (sourozenec se odloží)', () => {
   const cards = mk('l1', ['aaaaa', 'bbbbb', 'ccccc']);
   const q = buildQueue({ ...base, cards, states: new Map(), log: [] });
-  assert.deepEqual(q.fresh.map((x) => x.card.id), ['aaaaa:cs-it', 'bbbbb:cs-it', 'ccccc:cs-it']);
+  assert.deepEqual(q.fresh.map((x) => x.card.id), ['aaaaa:it-cs', 'bbbbb:it-cs', 'ccccc:it-cs']);
+});
+
+test('fronta: cs→it se odemkne až po zahájení it→cs', () => {
+  const cards = mk('l1', ['aaaaa']);
+  const rev = '2026-12-01T08:00:00';
+  const states = new Map([['aaaaa:it-cs', { due: '2026-12-20T08:00:00', state: State.Review, reps: 2, lapses: 0, stability: 5, difficulty: 5, last_review: rev }]]);
+  const q = buildQueue({ ...base, cards, states, log: [] });
+  assert.deepEqual(q.fresh.map((x) => x.card.id), ['aaaaa:cs-it']);
 });
 
 test('fronta: limit nových karet se odečítá od dnešních', () => {
   const cards = mk('l1', ['aaaaa', 'bbbbb', 'ccccc']);
-  const log = [{ card: 'aaaaa:cs-it', rating: 3, at: new Date(NOW.getTime() - 3600e3).toISOString() }];
-  const states = new Map([['aaaaa:cs-it', { due: '2026-12-04T11:10:00', state: State.Learning, reps: 1, lapses: 0, stability: 1, difficulty: 5, last_review: new Date(NOW.getTime() - 3600e3).toISOString() }]]);
+  const log = [{ card: 'aaaaa:it-cs', rating: 3, at: new Date(NOW.getTime() - 3600e3).toISOString() }];
+  const states = new Map([['aaaaa:it-cs', { due: '2026-12-04T11:10:00', state: State.Learning, reps: 1, lapses: 0, stability: 1, difficulty: 5, last_review: new Date(NOW.getTime() - 3600e3).toISOString() }]]);
   const q = buildQueue({ ...base, settings: { newPerDay: 2, reviewsPerDay: 200 }, cards, states, log });
   assert.equal(q.fresh.length, 1); // 2 − 1 dnes založená
   assert.equal(q.learning.length, 1);
-  assert.equal(q.fresh[0].card.id, 'bbbbb:cs-it'); // sourozenec aaaaa:it-cs je odložen
+  assert.equal(q.fresh[0].card.id, 'bbbbb:it-cs'); // sourozenec aaaaa:cs-it je odložen
 });
 
 test('fronta: sourozenec zkoušený dnes se odkládá na zítřek', () => {
@@ -59,14 +67,14 @@ test('sezení: „Znovu“ vrátí kartu až po vypršení krátkého intervalu'
   const sched = makeScheduler(0.9);
   const s = new Session(buildQueue({ ...base, cards, states: new Map(), log: [] }), sched);
   const first = s.next(NOW);
-  assert.equal(first.card.id, 'aaaaa:cs-it');
+  assert.equal(first.card.id, 'aaaaa:it-cs');
   const { rec, entry } = s.answer(first, Rating.Again, NOW);
   assert.equal(rec.state, State.Learning);
   assert.equal(entry.rating, 1);
   const w = s.next(NOW);
   assert.ok(w.wait > 0 && w.wait <= 2 * 60e3, 'čeká na krátký interval');
   const later = new Date(NOW.getTime() + 2 * 60e3);
-  assert.equal(s.next(later).card.id, 'aaaaa:cs-it');
+  assert.equal(s.next(later).card.id, 'aaaaa:it-cs');
   const r2 = s.answer(s.next(later), Rating.Easy, later);
   assert.equal(r2.rec.state, State.Review);
   assert.equal(s.next(later), null);

@@ -119,6 +119,7 @@ export function todayStats(log, now = new Date()) {
  * `states` mapa cardId → záznam, `log` celý log.
  * Pořadí: učení (due ≤ teď), opakování (due ≤ konec dneška), pak nové karty.
  * `early`: předčasné opakování – všechny již učené karty podle termínu, bez nových.
+ * Pořadí stran: nejdřív it→cs, cs→it se odemkne po zahájení it→cs.
  * Sourozenci se odkládají: druhá strana položky přijde na řadu nejdřív další den.
  */
 export function buildQueue({ cards, states, log, settings, now = new Date(), lessonId = null, early = false }) {
@@ -139,6 +140,7 @@ export function buildQueue({ cards, states, log, settings, now = new Date(), les
     return false;
   };
 
+  const ids = new Set(cards.map((c) => c.id));
   const pool = cards.filter((c) => !lessonId || c.lessonId === lessonId);
   const due = [];
   for (const c of pool) {
@@ -164,7 +166,9 @@ export function buildQueue({ cards, states, log, settings, now = new Date(), les
     if (n >= newLeft) break;
     if (states.get(c.id)) continue;
     if (takenItems.has(c.itemId) || siblingDone(c)) continue;
-    // nová karta: jedna strana položky denně (cs→it je v pořadí první)
+    // cs→it se odemkne, až je it→cs zahájená (každý směr má vlastní záznam)
+    if (c.dir === 'cs-it' && ids.has(cardId(c.itemId, 'it-cs')) && (!states.get(cardId(c.itemId, 'it-cs')) || states.get(cardId(c.itemId, 'it-cs')).state === State.New)) continue;
+    // nová karta: jedna strana položky denně
     takenItems.add(c.itemId);
     fresh.push({ card: c, rec: null });
     n += 1;

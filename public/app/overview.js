@@ -4,8 +4,8 @@ import { state } from './progress.js';
 import { getSettings } from './settings.js';
 import { buildQueue, State, endOfDay } from './srs.js';
 
-export function queueFor(lessonId = null, now = new Date()) {
-  return buildQueue({ cards: store.cards, states: state.cards, log: state.log, settings: getSettings(), now, lessonId });
+export function queueFor(lessonId = null, now = new Date(), early = false) {
+  return buildQueue({ cards: store.cards, states: state.cards, log: state.log, settings: getSettings(), now, lessonId, early });
 }
 
 /** Dnešní počty: k opakování (učení + opakování) a nových karet. */

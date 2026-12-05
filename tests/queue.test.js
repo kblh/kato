@@ -90,3 +90,14 @@ test('formatInterval', () => {
   assert.equal(formatInterval(3 * 86400e3), '3 d');
   assert.equal(formatInterval(90 * 86400e3), '3 měs');
 });
+
+test('early: všechny učené karty bez nových, bez limitu', () => {
+  const cards = [
+    { id: 'a:cs-it', itemId: 'a', lessonId: 'l1' }, { id: 'b:cs-it', itemId: 'b', lessonId: 'l1' }, { id: 'c:cs-it', itemId: 'c', lessonId: 'l1' },
+  ];
+  const states = new Map([['a:cs-it', { state: State.Review, due: '2027-03-01T00:00:00Z' }], ['b:cs-it', { state: State.Learning, due: '2026-12-31T00:00:00Z' }]]);
+  const q = buildQueue({ cards, states, log: [], settings: { newPerDay: 20, reviewsPerDay: 0 }, now: new Date('2026-12-05T10:00:00'), early: true });
+  assert.equal(q.review.length, 2);
+  assert.equal(q.fresh.length, 0);
+  assert.equal(q.review[0].card.id, 'b:cs-it');
+});

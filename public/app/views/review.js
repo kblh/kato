@@ -10,11 +10,11 @@ import { runSync, syncLabel } from '../sync.js';
 const KIND = { new: 'NOVÁ', learn: 'UČENÍ', review: 'OPAKOVÁNÍ' };
 const mmss = (ms) => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
-export default async function review({ params: [lessonId] }) {
+export default async function review({ params: [lessonId, mode] }) {
   const lesson = lessonId ? store.lessonById.get(lessonId) : null;
   const settings = getSettings();
   const sched = makeScheduler(settings.retention);
-  const session = new Session(queueFor(lessonId || null), sched);
+  const session = new Session(queueFor(lessonId || null, new Date(), mode === 'early'), sched);
   const backHref = lesson ? `#/lessons/${encodeURIComponent(lesson.id)}` : '#/';
   const root = h('div', { class: 'review' });
   let cur = null;

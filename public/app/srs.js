@@ -118,9 +118,10 @@ export function todayStats(log, now = new Date()) {
  * Sestaví frontu. `cards` jsou karty z store (v pořadí lekcí a položek),
  * `states` mapa cardId → záznam, `log` celý log.
  * Pořadí: učení (due ≤ teď), opakování (due ≤ konec dneška), pak nové karty.
+ * `early`: předčasné opakování – všechny již učené karty podle termínu, bez nových.
  * Sourozenci se odkládají: druhá strana položky přijde na řadu nejdřív další den.
  */
-export function buildQueue({ cards, states, log, settings, now = new Date(), lessonId = null }) {
+export function buildQueue({ cards, states, log, settings, now = new Date(), lessonId = null, early = false }) {
   const { newToday, reviewsToday, itemCards } = todayStats(log, now);
   const newLeft = Math.max(0, (settings.newPerDay ?? 20) - newToday);
   let reviewLeft = Math.max(0, (settings.reviewsPerDay ?? 200) - reviewsToday);
@@ -144,7 +145,8 @@ export function buildQueue({ cards, states, log, settings, now = new Date(), les
     const rec = states.get(c.id);
     if (!rec || rec.state === State.New) continue;
     const d = Date.parse(rec.due);
-    if (rec.state === State.Learning || rec.state === State.Relearning) {
+    if (early) due.push({ c, rec, d, learn: false });
+    else if (rec.state === State.Learning || rec.state === State.Relearning) {
       if (d <= nowMs) due.push({ c, rec, d, learn: true });
     } else if (d <= eod) due.push({ c, rec, d, learn: false });
   }
@@ -152,13 +154,13 @@ export function buildQueue({ cards, states, log, settings, now = new Date(), les
   for (const x of due) {
     if (takenItems.has(x.c.itemId) || siblingDone(x.c)) continue;
     if (x.learn) { learning.push({ card: x.c, rec: x.rec }); takenItems.add(x.c.itemId); continue; }
-    if (reviewLeft <= 0) continue;
+    if (!early && reviewLeft <= 0) continue;
     reviewLeft -= 1;
     review.push({ card: x.c, rec: x.rec });
     takenItems.add(x.c.itemId);
   }
   let n = 0;
-  for (const c of pool) {
+  for (const c of early ? [] : pool) {
     if (n >= newLeft) break;
     if (states.get(c.id)) continue;
     if (takenItems.has(c.itemId) || siblingDone(c)) continue;

@@ -2,7 +2,7 @@ import { h, icon, plural } from '../ui/dom.js';
 import { store } from '../store.js';
 import { state, recordReview } from '../progress.js';
 import { getSettings } from '../settings.js';
-import { Session, makeScheduler, previewIntervals, RATINGS, RATING_LABELS, State } from '../srs.js';
+import { Session, makeScheduler, todayStats, previewIntervals, RATINGS, RATING_LABELS, State } from '../srs.js';
 import { queueFor } from '../overview.js';
 import { say, cancel } from '../tts.js';
 import { runSync, syncLabel } from '../sync.js';
@@ -14,8 +14,13 @@ export default async function review({ params: [lessonId, mode] }) {
   const lesson = lessonId ? store.lessonById.get(lessonId) : null;
   const settings = getSettings();
   const sched = makeScheduler(settings.retention);
-  const session = new Session(queueFor(lessonId || null, new Date(), mode === 'early'), sched);
-  const backHref = lesson ? `#/lessons/${encodeURIComponent(lesson.id)}` : '#/';
+  const queue = queueFor(lessonId || null, new Date(), mode === 'early');
+  const session = new Session(queue, sched);
+  // Přerušené zkoušení: dnes už hotové položky se započítají do ukazatele, takže navazuješ tam, kde jsi skončil.
+  const inQueue = new Set([...queue.learning, ...queue.review, ...queue.fresh].map((x) => x.card.itemId));
+  const preDone = mode === 'early' ? 0 : [...todayStats(state.log).itemCards.keys()]
+    .filter((id) => !inQueue.has(id) && store.items.has(id) && (!lessonId || store.items.get(id).lessonId === lessonId)).length;
+  const backHref = lesson ? `#/lessons/${encodeURIComponent(lesson.id)}` : '#/revision';
   const root = h('div', { class: 'review' });
   let cur = null;
   let flipped = false;
@@ -25,10 +30,10 @@ export default async function review({ params: [lessonId, mode] }) {
   const stopTimer = () => { if (timer) { clearInterval(timer); timer = null; } };
 
   function header() {
-    const total = session.total;
-    const done = Math.max(0, total - session.remaining);
+    const total = preDone + session.total;
+    const done = preDone + Math.max(0, session.total - session.remaining);
     return h('div', { class: 'head' },
-      h('a', { class: 'round', href: backHref, 'aria-label': 'Ukončit zkoušení' }, icon('close')),
+      h('a', { class: 'round', href: backHref, 'aria-label': 'Přerušit zkoušení (průběh se ukládá)' }, icon('close')),
       h('div', { class: 'track', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': total, 'aria-valuenow': done }, h('i', { style: { width: total ? `${(done / total) * 100}%` : '0%' } })),
       h('span', { class: 'count' }, `${done} / ${total}`));
   }

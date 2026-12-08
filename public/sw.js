@@ -1,5 +1,5 @@
-// Service worker: shell aplikace + data.json (stale-while-revalidate). Gist API se nikdy neukládá.
-const CACHE = 'kato-v26';
+// Service worker: shell aplikace + data.json (network-first, cache jako offline záloha). Gist API se nikdy neukládá.
+const CACHE = 'kato-v27';
 const SHELL = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
   'fonts/geist-mono-latin.woff2', 'fonts/geist-mono-latin-ext.woff2',
@@ -27,9 +27,15 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const hit = await cache.match(req, { ignoreSearch: true });
-    const net = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; }).catch(() => null);
-    if (hit) { e.waitUntil(net); return hit; } // stale-while-revalidate
-    return (await net) || (req.mode === 'navigate' ? cache.match('index.html') : Response.error());
+    // network-first: nové verze se projeví hned, cache slouží jen offline
+    try {
+      const res = await fetch(req);
+      if (res.ok) cache.put(req, res.clone());
+      return res;
+    } catch {
+      const hit = await cache.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      return req.mode === 'navigate' ? cache.match('index.html') : Response.error();
+    }
   })());
 });

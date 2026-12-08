@@ -49,7 +49,7 @@ export default async function listen({ params: [id] }) {
       if (r) {
         r.style.scrollMarginTop = `${(head.offsetHeight || 0) + 24}px`;
         r.style.scrollMarginBottom = '24px';
-        r.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        r.scrollIntoView({ block: 'center', behavior: 'smooth' });
       }
     }
     shownId = hlId;

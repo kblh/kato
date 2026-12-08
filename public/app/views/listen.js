@@ -32,29 +32,40 @@ export default async function listen({ params: [id] }) {
   }));
   if (!items.length) list.append(h('p', { class: 'empty' }, 'Lekce nemá žádné položky.'));
 
+  let shownId = null;
   function update() {
+    // zvýraznění zůstává na poslední větě i během pauzy mezi větami
+    const hlId = player.playingId ?? (player.allRunning ? player.lastId : null);
     for (const [itemId, { row, btn }] of rows) {
       const active = itemId === player.playingId;
-      row.classList.toggle('playing', active);
-      row.classList.toggle('last', itemId === player.lastId && !active);
+      row.classList.toggle('playing', itemId === hlId);
+      row.classList.toggle('last', itemId === player.lastId && itemId !== hlId);
       btn.replaceChildren(icon(active ? 'stop' : 'play', 16));
       btn.setAttribute('aria-label', active ? 'Zastavit' : 'Přehrát větu');
     }
     playAll.replaceChildren(!player.allRunning ? icon('play', 14) : player.allPaused ? icon('play', 14) : icon('pause', 14), !player.allRunning ? 'Přehrát vše' : player.allPaused ? 'Pokračovat' : 'Pauza');
+    if (hlId !== null && hlId !== shownId) {
+      const r = rows.get(hlId)?.row;
+      if (r) {
+        r.style.scrollMarginTop = `${(head.offsetHeight || 0) + 24}px`;
+        r.style.scrollMarginBottom = '24px';
+        r.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+    shownId = hlId;
     stop.disabled = !player.allRunning && player.playingId === null;
     playAll.disabled = !supported || !items.length;
   }
   update();
 
-  const el = h('div', null,
-    h('section', { class: 'listen-head' },
+  const head = h('section', { class: 'listen-head' },
       h('div', { class: 'topbar' },
         h('a', { class: 'round', href: `#/lessons/${encodeURIComponent(lesson.id)}`, 'aria-label': 'Zpět' }, icon('back')),
         h('span', { class: 'prompt' }, '> ASCOLTO_')),
       h('h1', null, lesson.title),
       h('div', { class: 'slider' }, h('span', null, 'pauza'), slider, out),
       h('div', { class: 'ctrls' }, playAll, stop),
-      warnNoSynth, warnNoIt),
-    list);
+      warnNoSynth, warnNoIt);
+  const el = h('div', null, head, list);
   return { el, destroy() { player.stop(); offVoices(); } };
 }

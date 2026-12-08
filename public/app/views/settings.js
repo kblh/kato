@@ -1,4 +1,5 @@
 import { h, icon } from '../ui/dom.js';
+import { store } from '../store.js';
 import { pageHead } from '../ui/header.js';
 import { getSettings, saveSettings } from '../settings.js';
 import { runSync, sync, onSync, relTime } from '../sync.js';
@@ -129,5 +130,7 @@ export default async function settings() {
             await replaceProgress({ ...p, cards: { ...p.cards, ...cards } });
             flash(`Přepočítáno ${Object.keys(cards).length} karet z ${p.log.length} hodnocení. Pro odeslání synchronizuj.`);
           } }, 'Přepočítat stav z logu')))));
+  const built = store.builtAt ? new Date(store.builtAt).toLocaleString('cs-CZ', { dateStyle: 'long', timeStyle: 'short' }) : '–';
+  el.append(h('p', { class: 'muted', style: { fontSize: '12px', textAlign: 'center', padding: '16px 0' } }, `Verze ${store.version || '–'} · sestaveno ${built}`));
   return { el, destroy() { off(); offV(); saveConn(); } };
 }

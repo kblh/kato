@@ -19,7 +19,7 @@ export default async function home() {
   const title = total
     ? h('h1', null, 'Dnes tě čeká', h('br'), `${total} ${plural(total, 'karta', 'karty', 'karet')}.`)
     : h('h1', null, 'Dnes máš', h('br'), 'hotovo.');
-  const lessons = store.lessons.slice(0, 4);
+  const lessons = [...store.lessons].reverse().slice(0, 4);
 
   const el = h('div', { class: 'home' },
     h('section', { class: 'panel' },

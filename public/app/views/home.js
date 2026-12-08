@@ -37,7 +37,7 @@ export default async function home() {
       h('div', { class: 'chips' },
         h('a', { class: 'chip', href: '#/review' }, icon('play', 14), 'Zkoušet'),
         h('a', { class: 'chip', href: '#/revision' }, icon('book', 14), 'Revize'),
-        h('a', { class: 'chip', href: store.lessons[0] ? `#/listen/${encodeURIComponent(store.lessons[0].id)}` : '#/lessons' }, icon('headphones', 14), 'Poslech'),
+        h('a', { class: 'chip', href: lessons[0] ? `#/listen/${encodeURIComponent(lessons[0].id)}` : '#/lessons' }, icon('headphones', 14), 'Poslech'),
         h('a', { class: 'chip', href: '#/stats' }, icon('chart', 14), 'Statistiky'))),
     h('div', { class: 'home-side' },
     h('section', { class: 'section' },

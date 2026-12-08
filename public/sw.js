@@ -1,5 +1,5 @@
 // Service worker: shell aplikace + data.json (network-first, cache jako offline záloha). Gist API se nikdy neukládá.
-const CACHE = 'kato-v27';
+const CACHE = 'kato-v28';
 const SHELL = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
   'fonts/geist-mono-latin.woff2', 'fonts/geist-mono-latin-ext.woff2',
@@ -29,7 +29,7 @@ self.addEventListener('fetch', (e) => {
     const cache = await caches.open(CACHE);
     // network-first: nové verze se projeví hned, cache slouží jen offline
     try {
-      const res = await fetch(req);
+      const res = await fetch(req, { cache: 'no-cache' }); // obejde i HTTP cache GitHub Pages
       if (res.ok) cache.put(req, res.clone());
       return res;
     } catch {
